@@ -4,6 +4,11 @@ I made this scrappy *Trap Adventure 2* clone for my Grade 10 Introduction to Com
 
 When I wrote the proposal, I had six days left and one big question about the traps. How do you give a moving block a hitbox you can actually land on while it swings around another block? The rotating collisions made it into the game. Level 4 didn't.
 
+## Download v1.01
+
+- [Processing project](https://github.com/SirDanielIII/WalkingAdventure/releases/download/1.01/WalkingAdventure-v1.01.zip) — extract the `WalkingAdventure` folder and open `WalkingAdventure.pde` in Processing 3.5.4 with Minim installed.
+- [Web embed](https://github.com/SirDanielIII/WalkingAdventure/releases/download/1.01/WalkingAdventure-v1.01-web.zip) — extract the uncompressed files directly into your website's game directory. The archive includes `index.html` at its root.
+
 ## How to play
 
 Use the mouse for menus. Pick **Normal** for 20 lives or **Last Chance** for one. The timer starts when you enter the first level. You can change the music and switch to arrow keys in **Settings**.
@@ -26,7 +31,7 @@ You're already playing. Walk all the way to the left and let the wall do the res
 
 The browser version on `master` runs the sketch's game logic in WebAssembly. It keeps the 1600 × 900 playfield and scales it to the iframe. Click inside the game to focus the keyboard and enable sound. The web pause menu has **Return To Game** and **Settings**. You can still return to the title after a win or loss.
 
-Copy the **contents of `web/dist/`** to `/games/walking-adventure/` on your site. If you're starting from a fresh clone, build the folder first using the instructions below. Keep the filenames and the `data/` directory intact. Serve `.wasm` as `application/wasm` and `.mjs` and `.js` as JavaScript.
+Extract the web ZIP into `/games/walking-adventure/` on your site, or copy the contents of `web/dist/` there after building locally. Keep the filenames and the `data/` directory intact. Serve `.wasm` as `application/wasm` and `.mjs` and `.js` as JavaScript.
 
 ```html
 <iframe
