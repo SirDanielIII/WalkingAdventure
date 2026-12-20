@@ -1,17 +1,8 @@
 # Walking Adventure
 
-I made this scrappy *Trap Adventure 2* clone for my Grade 10 Introduction to Computer Science final project (ICS2O1-01, 2019–2020). I finished the original Processing game on **February 2, 2020**.
+A scrappy *Trap Adventure 2* clone for my Grade 10 Introduction to Computer Science final project (ICS2O1-01, 2019–2020). I finished this original Processing game on **February 2, 2020**.
 
-The goal sounds easy enough. Walk to the right, jump across a few blocks, and get through three levels. Even the Play Game button is in on the joke.
-
-When I wrote the proposal, I had six days left and one big question about the traps. How do you give a moving block a hitbox you can actually land on while it swings around another block? The rotating collisions made it into the game. Level 4 didn't.
-
-## Download v1.02
-
-- [Processing project](https://github.com/SirDanielIII/WalkingAdventure/releases/download/1.02/WalkingAdventure-v1.02.zip) — extract the `WalkingAdventure` folder and open `WalkingAdventure.pde` in Processing 3.5.4 with Minim installed.
-- [Web embed](https://github.com/SirDanielIII/WalkingAdventure/releases/download/1.02/WalkingAdventure-v1.02-web.zip) — extract the uncompressed files directly into your website's game directory. The archive includes `index.html` at its root.
-
-The [original v1.01 release](https://github.com/SirDanielIII/WalkingAdventure/releases/tag/1.01) is still available. Version 1.02 slows the walking animation, levels the falling spike in Level 2, and fixes the ball's return path and collision checks in Level 3.
+(The code in here is so slop it's hilarious).
 
 ## How to play
 
@@ -23,13 +14,6 @@ Use the mouse for menus. Pick **Normal** for 20 lives or **Last Chance** for one
 | Jump | W | ↑ |
 | Crouch | S | ↓ |
 | Pause | P | P |
-
-<details>
-<summary>Stuck on the title screen?</summary>
-
-You're already playing. Walk all the way to the left and let the wall do the rest. Click a mode, then head right.
-
-</details>
 
 ## Embed the game on a website
 
@@ -68,5 +52,3 @@ Use the Processing project ZIP above or the sketch on `master`.
 3. Keep all the `.pde` tabs and the `data` folder together in a folder named `WalkingAdventure`. Open `WalkingAdventure.pde` and press **Run**.
 
 The game opens in a 1600 × 900 window and uses Processing's P2D renderer.
-
-Programmed by Daniel Zhuo (Sir Daniel III). The soundtrack includes 8 Bit Universe covers of *The Avengers*, *All Star*, *Bitch Lasagna*, and *Mine All Day*.
