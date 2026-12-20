@@ -22,7 +22,37 @@ You're already playing. Walk all the way to the left and let the wall do the res
 
 </details>
 
+## Embed the game on a website
+
+The browser version on `master` runs the sketch's game logic in WebAssembly. It keeps the 1600 × 900 playfield and scales it to the iframe. Click inside the game to focus the keyboard and enable sound. The web pause menu has **Return To Game** and **Settings**. You can still return to the title after a win or loss.
+
+Copy the **contents of `web/dist/`** to `/games/walking-adventure/` on your site. If you're starting from a fresh clone, build the folder first using the instructions below. Keep the filenames and the `data/` directory intact. Serve `.wasm` as `application/wasm` and `.mjs` and `.js` as JavaScript.
+
+```html
+<iframe
+  title="Walking Adventure"
+  src="/games/walking-adventure/"
+  allow="autoplay"
+  style="display:block;width:100%;aspect-ratio:16/9;border:0">
+</iframe>
+```
+
+### Build and preview
+
+Use Python 3 and the activated Emscripten SDK. The builder uses `EMSDK` or defaults to `C:\Tools\emsdk`. From the repository root, run
+
+```powershell
+python web/build.py
+python -m http.server 8735 --bind 127.0.0.1 --directory web
+```
+
+Open the [iframe preview](http://127.0.0.1:8735/preview.html) or [standalone game](http://127.0.0.1:8735/dist/) over HTTP. The build creates a temporary C++ version of the Processing tabs in `web/.build/`, compiles it with `em++`, and copies the original assets unchanged. It produces no compressed bundles or archives.
+
+With Node.js installed, run `node web/test.mjs` after building to replay both modes and check the pause menu, game over, and a complete three-level win.
+
 ## Run the original game (v1.01)
+
+The `v1.01` branch preserves the original desktop project. The same sketch also runs directly from `master`.
 
 1. Open **Processing 3.5.4** in Java mode.
 2. Go to **Sketch → Import Library → Add Library…** and install **Minim** for audio.

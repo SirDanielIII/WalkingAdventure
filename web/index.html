@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Walking Adventure</title>
+  <link rel="icon" href="data/Player1.png">
+  <style>
+    body { margin: 0; height: 100dvh; display: grid; place-items: center; background: black; color: white }
+    canvas { display: block; width: min(100vw, 177.777778dvh); outline: none; image-rendering: pixelated }
+    #status { position: absolute; text-align: center; font: bold 1rem monospace; pointer-events: none }
+  </style>
+</head>
+<body>
+  <canvas width="1600" height="900" tabindex="0" aria-label="Walking Adventure. Click to focus. Move with A and D, jump with W, crouch with S, pause with P."></canvas>
+  <div id="status" role="status">Loading Walking Adventure…</div>
+  <script type="module" src="browser.js"></script>
+</body>
+</html>
