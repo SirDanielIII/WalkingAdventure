@@ -286,7 +286,7 @@ void redrawGameField() {
     //--------------------------| 
     //Ground + Boxes
     if (PlayerX + PlayerW/2 <= 300 && PlayerY + PlayerH/2 <= 450) FlatGround = 450; //Left Platform
-    if (Level2TrollRotation > -1.57) {
+    if (Level2TrollRotation > -HALF_PI) {
       if (PlayerX + PlayerW/2 >= 1250 && PlayerY + PlayerH/2 <= 450) FlatGround = 450; //Right Platform
     }
     GROUND_LEVEL = FlatGround - PlayerH/2; //Constantly Changing Ground Level
@@ -338,20 +338,22 @@ void redrawGameField() {
     //--------------------------|
     //Rotating Block - Troll 2
     //////Rotation + Transformation
-    if (Level2TrollX == 1500 && miniLevel2timer >= 45 && activateDeath == false) {
+    boolean spikeLanded = false;
+    if (Level2TrollX == 1500 && miniLevel2timer >= 45 && activateDeath == false && Level2TrollRotation > -HALF_PI) {
       if (Level2TrollRotation >= -1.05) Level2TrollRotation-=0.1;
-      else if (Level2TrollRotation > -1.55 && Level2TrollRotation < -1.05) Level2TrollRotation-=0.25;
-      else if (Level2TrollRotation <= -1.55) Level2TrollRotation = -1.57;
+      else Level2TrollRotation-=0.25;
+      if (Level2TrollRotation <= -HALF_PI) {
+        Level2TrollRotation = -HALF_PI;
+        spikeLanded = true;
+      }
     }
     pushMatrix(); //"Saves The Current Coordinate System To The Stack"
     translate(Level2TrollX+50, Level2TrollY+350); //Move Coordinate System To Near Bottom Of Spike
     rotate(Level2TrollRotation);
     imageMode(CORNER);
-    if (Level2TrollRotation > -1.57 || activateDeath == true && TrollDeath == true) image(SpikeTroll3, -50, -350);
+    if (Level2TrollRotation > -HALF_PI) image(SpikeTroll3, -50, -350);
     float MovingSpikeXright = screenX(0, 0); //Used To Track The Actual X Coordinates Of The Block (Bottom Right)
-    float MovingSpikeYright = screenY(50, 0); //Used To Track The Actual Y Coordinates Of The Block (Top Right
     float MovingSpikeXleft = screenX(0, -350); //Used To Track The Actual X Coordinates Of The Block (Bottom Left)
-    float MovingSpikeYleft = screenY(50, -350); //Used To Track The Actual Y Coordinates Of The Block (Top Left)
     popMatrix(); //Makes Sure Everything Else Doesn't Rotate --> "Restores The Prior Coordinate System"
     //--------------------------| 
     //Spike Collisions
@@ -360,12 +362,13 @@ void redrawGameField() {
     else if (Level2TrollRotation == 0 && PlayerX + PlayerW/2 >= Level2TrollX && PlayerY - PlayerH/2 > Level2TrollY) { //Part 1 (Appearing)
       TrollDeath = true;
       activateDeath = true;
-    } else if (Level2TrollRotation <= 0 && PlayerX + PlayerW/2 >= MovingSpikeXleft && PlayerY - PlayerH/2 < MovingSpikeYleft && PlayerX + PlayerW/2 <= MovingSpikeXright && PlayerY - PlayerH/2 > MovingSpikeYright) { //Part 2 (Rotation)
+    } else if (spikeLanded && PlayerX + PlayerW/2 >= MovingSpikeXleft && PlayerX - PlayerW/2 <= MovingSpikeXright &&
+      PlayerY + PlayerH/2 > 400 && PlayerY - PlayerH/2 < 450) { //Part 2 (Impact)
       TrollDeath = true;
       activateDeath = true;
     }
     //Ground Level After The Second Troll Happens
-    if (Level2TrollRotation == -1.57) {
+    if (Level2TrollRotation == -HALF_PI) {
       Smack.play();
       if (PlayerX + PlayerW/2 >= 1250 && PlayerX + PlayerW/2 <= 1550 && PlayerY + PlayerH/2 <= 400) FlatGround = 400;
       ////Side Barriers
@@ -432,7 +435,10 @@ void redrawGameField() {
       else if (BallXSpeed == 0) BallXSpeed = 0;
     }
     if (hazardsMoving) BallX+= BallXSpeed;
-    if (BallX < 0) BallX = 0; //A step can skip past the turnaround point
+    if (BallGo && BallX <= 0) { //Wait at the left edge until the player gets close
+      BallX = 0;
+      BallXSpeed = 0;
+    }
     //--------------------------|
     //Ball Collisions
     ////Making The Ball Jump
@@ -487,9 +493,8 @@ void redrawGameField() {
     imageMode(CORNER);
     //--------------------------|
     //Solving Troll Part
-    //Keep the early turnaround, but always come back at the left edge
-    if (hazardsMoving && BallGo && (BallX == 0 ||
-      (BallX < 450 && PlayerX - PlayerW/2 >= BallX && PlayerX - PlayerW/2 <= BallX + 360 && PlayerDir == "right"))) {
+    if (hazardsMoving && BallGo && BallX < 450 && (PlayerDir == "right" || BallX == 0) &&
+      PlayerX - PlayerW/2 >= BallX && PlayerX - PlayerW/2 <= BallX + 360) {
       BallGo = false;
       BallComeBack = true;
     }

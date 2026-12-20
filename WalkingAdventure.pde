@@ -117,6 +117,7 @@ int LastSpawnX;
 int LastSpawnY;
 ////Direction
 int currentFrame = 1;
+int walkFrameTimer = 0;
 String PlayerDir = "right";
 //--------------------------|
 //Mechanics and More

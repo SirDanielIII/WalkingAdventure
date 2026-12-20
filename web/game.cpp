@@ -48,6 +48,7 @@ PImage loadImage(const String &name) {
 
 namespace sketch {
 constexpr int width = 1600, height = 900;
+constexpr float HALF_PI = 1.5707963267948966f;
 enum { CORNER, CORNERS, CENTER, RADIUS, P2D, RGB, BASELINE, LEFT=37, UP, RIGHT, DOWN };
 int key, keyCode, mouseX, mouseY;
 bool mousePressed;

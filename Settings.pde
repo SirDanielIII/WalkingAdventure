@@ -101,5 +101,5 @@ void Settings() {
   fill(255, 50);
   text("ICS2O1-01", 1580, 820);
   text("Programmed By Daniel Zhuo", 1580, 850);
-  text("VERSION 1.01 FULL RELEASE", 1580, 880);
+  text("VERSION 1.02 FULL RELEASE", 1580, 880);
 }

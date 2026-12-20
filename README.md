@@ -6,10 +6,12 @@ The goal sounds easy enough. Walk to the right, jump across a few blocks, and ge
 
 When I wrote the proposal, I had six days left and one big question about the traps. How do you give a moving block a hitbox you can actually land on while it swings around another block? The rotating collisions made it into the game. Level 4 didn't.
 
-## Download v1.01
+## Download v1.02
 
-- [Processing project](https://github.com/SirDanielIII/WalkingAdventure/releases/download/1.01/WalkingAdventure-v1.01.zip) — extract the `WalkingAdventure` folder and open `WalkingAdventure.pde` in Processing 3.5.4 with Minim installed.
-- [Web embed](https://github.com/SirDanielIII/WalkingAdventure/releases/download/1.01/WalkingAdventure-v1.01-web.zip) — extract the uncompressed files directly into your website's game directory. The archive includes `index.html` at its root.
+- [Processing project](https://github.com/SirDanielIII/WalkingAdventure/releases/download/1.02/WalkingAdventure-v1.02.zip) — extract the `WalkingAdventure` folder and open `WalkingAdventure.pde` in Processing 3.5.4 with Minim installed.
+- [Web embed](https://github.com/SirDanielIII/WalkingAdventure/releases/download/1.02/WalkingAdventure-v1.02-web.zip) — extract the uncompressed files directly into your website's game directory. The archive includes `index.html` at its root.
+
+The [original v1.01 release](https://github.com/SirDanielIII/WalkingAdventure/releases/tag/1.01) is still available. Version 1.02 slows the walking animation, levels the falling spike in Level 2, and fixes the ball's return path and collision checks in Level 3.
 
 ## How to play
 
@@ -46,7 +48,7 @@ Extract the web ZIP into `/games/walking-adventure/` on your site, or copy the c
 
 ### Build and preview
 
-Download and extract the [source code for tag 1.01](https://github.com/SirDanielIII/WalkingAdventure/archive/refs/tags/1.01.zip) to get the web build scripts. Use Python 3 and the activated Emscripten SDK. The builder uses `EMSDK` or defaults to `C:\Tools\emsdk`. From the extracted project folder, run
+Download and extract the [source code for tag 1.02](https://github.com/SirDanielIII/WalkingAdventure/archive/refs/tags/1.02.zip) to get the web build scripts. Use Python 3 and the activated Emscripten SDK. The builder uses `EMSDK` or defaults to `C:\Tools\emsdk`. From the extracted project folder, run
 
 ```powershell
 python web/build.py
@@ -57,7 +59,7 @@ Open the [iframe preview](http://127.0.0.1:8735/preview.html) or [standalone gam
 
 With Node.js installed, run `node web/test.mjs` after building to replay both modes and check the pause menu, game over, and a complete three-level win.
 
-## Run the original game (v1.01)
+## Run the Processing game (v1.02)
 
 Use the Processing project ZIP above or the sketch on `master`.
 

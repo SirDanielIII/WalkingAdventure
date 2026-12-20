@@ -13,16 +13,18 @@ void Player() {
     }
     //--------------------------| 
     if (keys[0]) { //Moving Right
+      if (PlayerDir == "left") walkFrameTimer = 0;
       PlayerDir = "right";
       PlayerXvelocity = RUN_SPEED;
-      if (PlayerY == GROUND_LEVEL) currentFrame = nextRightPic [currentFrame];
+      if (PlayerY == GROUND_LEVEL && walkFrameTimer == 0) currentFrame = nextRightPic [currentFrame];
       Standing = false;
     } 
     //--------------------------| 
     else if (keys[1]) { //Moving Left
+      if (PlayerDir == "right") walkFrameTimer = 0;
       PlayerDir = "left";
       PlayerXvelocity = -RUN_SPEED;
-      if (PlayerY == GROUND_LEVEL) currentFrame = nextLeftPic [currentFrame];
+      if (PlayerY == GROUND_LEVEL && walkFrameTimer == 0) currentFrame = nextLeftPic [currentFrame];
       Standing = false;
     } 
     //--------------------------| 
@@ -33,6 +35,9 @@ void Player() {
       else if (PlayerDir == "right") currentFrame = 1;
     }
     //--------------------------| 
+    //Hold each walking pose for three frames
+    if (Standing || PlayerY != GROUND_LEVEL || keys[2] || keys[3]) walkFrameTimer = 0;
+    else walkFrameTimer = (walkFrameTimer + 1) % 3;
     if (keys[2] && PlayerY == GROUND_LEVEL) { //Jumping
       Jump.trigger(); //Jump Sound Effect
       PlayerYvelocity = JUMP_SPEED;

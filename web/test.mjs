@@ -72,7 +72,7 @@ async function run(lives, checkLevel3 = false) {
   frame(800, 500);
   frame();
   assert(sprites.includes("SettingsA.png"));
-  assert(labels.includes("VERSION 1.01 FULL RELEASE"));
+  assert(labels.includes("VERSION 1.02 FULL RELEASE"));
   frame(775, 440);
   frame();
   assert(sprites.includes("SettingsB.png"));
@@ -110,7 +110,7 @@ async function run(lives, checkLevel3 = false) {
     advance(10);
     assert(sprites.includes("Level 3.png"));
     if (checkLevel3) {
-      // Crouch beyond the usual turnaround trigger and let the ball pass twice.
+      // Dodge beyond the usual turnaround trigger, then approach from the right.
       const floorY = ballY;
       advance(89, right);
       advance(40, crouch);
@@ -124,8 +124,16 @@ async function run(lives, checkLevel3 = false) {
       assert(ballX < midJump[0]);
       assert.equal(ballY, floorY, "ball should land at its starting height");
       advance(115, crouch);
-      assert(ballX > 0 && ballX < 600, "ball should have turned back at the left edge");
-      advance(100, crouch);
+      assert.equal(ballX, 0, "ball should stop at the left edge");
+      advance(120);
+      assert.equal(ballX, 0, "ball should wait for the player");
+      advance(57, 37); // player left edge is 370 pixels from the ball
+      advance(5);
+      assert.equal(ballX, 0, "ball should wait outside the original 360-pixel range");
+      advance(1, 37);
+      advance(2);
+      assert.equal(ballX, 10, "ball should return when the player gets within range");
+      advance(125, crouch);
       assert(ballX > 1200, "ball should pass the player on its return");
       advance(90);
       assert.equal(sprites.filter(n => n === "Life.png").length, 19, "distant impact cost a life");
