@@ -11,11 +11,11 @@ const images = names.map(name => {
   return { name, naturalWidth: png.readUInt32BE(16), naturalHeight: png.readUInt32BE(20) };
 });
 
-async function run(lives) {
+async function run(lives, checkLevel3 = false) {
   const game = await createGame({
     instantiateWasm(imports, done) { done(new WebAssembly.Instance(wasm, imports), wasm); },
   });
-  let sprites, labels;
+  let sprites, labels, ballX, ballY;
   let transform;
   const silent = { pause() {}, rewind() {}, play() {} };
   game.host = {
@@ -30,7 +30,13 @@ async function run(lives) {
         Object.assign(transform, { a, b, c: -b, d: a });
       },
       getTransform() { return transform; },
-      drawImage: img => sprites.push(img.name),
+      drawImage(img, x, y) {
+        sprites.push(img.name);
+        if (img.name === "Ball.png") {
+          ballX = x + img.naturalWidth / 2;
+          ballY = y + img.naturalHeight / 2;
+        }
+      },
     },
   };
   game._initGame();
@@ -103,6 +109,29 @@ async function run(lives) {
     advance(28, right);
     advance(10);
     assert(sprites.includes("Level 3.png"));
+    if (checkLevel3) {
+      // Crouch beyond the usual turnaround trigger and let the ball pass twice.
+      const floorY = ballY;
+      advance(89, right);
+      advance(40, crouch);
+      const midJump = [ballX, ballY];
+      advance(1, crouch, 80);
+      const paused = [ballX, ballY];
+      advance(40, crouch);
+      assert.deepEqual([ballX, ballY], paused, "ball moved during pause");
+      frame(800, 400);
+      advance(40, crouch);
+      assert(ballX < midJump[0]);
+      assert.equal(ballY, floorY, "ball should land at its starting height");
+      advance(115, crouch);
+      assert(ballX > 0 && ballX < 600, "ball should have turned back at the left edge");
+      advance(100, crouch);
+      assert(ballX > 1200, "ball should pass the player on its return");
+      advance(90);
+      assert.equal(sprites.filter(n => n === "Life.png").length, 19, "distant impact cost a life");
+      console.log("Passed Level 3 delayed return and distant impact");
+      return;
+    }
     advance(72, right);
     advance(115, crouch);
     advance(65, right);
@@ -116,3 +145,4 @@ async function run(lives) {
 }
 await run(20);
 await run(1);
+await run(20, true);

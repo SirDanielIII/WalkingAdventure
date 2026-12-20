@@ -422,20 +422,21 @@ void redrawGameField() {
     GROUND_LEVEL = FlatGround - PlayerH/2; //Constantly Changing Ground Level
     //--------------------------|
     //Controlling The Ball
+    boolean hazardsMoving = pause == false && activateDeath == false;
     if (BallGo == false && BallComeBack == false && WHAM == false) BallXSpeed = 0;
     if (PlayerX + PlayerW/2 > 600 && BallX > PlayerX + PlayerW/2 && pause == false && WHAM == false && BallComeBack == false) BallGo = true; //Move Ball When Player Reaches A Certain Point
     if (BallGo == true && BallX-175 > 300 && WHAM == false) BallXSpeed = -10;
 
-    if (BallX-190 < 500 && BallGo == true && WHAM == false) { //Slowing Down The Ball
+    if (hazardsMoving && BallX-190 < 500 && BallGo == true && WHAM == false) { //Slowing Down The Ball
       if (BallXSpeed < 0) BallXSpeed+=0.1;
       else if (BallXSpeed == 0) BallXSpeed = 0;
     }
-    if (pause == true) BallX+= 0;
-    else BallX+= BallXSpeed;
+    if (hazardsMoving) BallX+= BallXSpeed;
+    if (BallX < 0) BallX = 0; //A step can skip past the turnaround point
     //--------------------------|
     //Ball Collisions
     ////Making The Ball Jump
-    if (BallX <= DropX + 50) {
+    if (hazardsMoving && BallX <= DropX + 50 && BallTime < 30) {
       BallTime++;
       if (BallTime == 1) {
         Smack.play();
@@ -444,12 +445,12 @@ void redrawGameField() {
         SparkX = DropX;
         SparkY = 450;
       } else if (BallTime < 10) BallY-=4;
-      else if (BallTime > 20 && BallTime < 30) BallY+=4;
+      else if (BallTime > 20 && BallTime < 29) BallY+=4; //Eight steps down to match the eight up
       else if (BallTime == 30) BallJump = false;
     }
-    //Collision Check (Coming Towards You) ***This Collision Is Buggy***
-    if (dist(PlayerX, PlayerY, BallX, BallY) < 190 && BallGo == true && keys[3] == true && BallJump == true) activateDeath = false; //Must Crouch In Order To Not Die 
-    else if (dist(PlayerX, PlayerY, BallX, BallY) < 190 && BallGo == true) {
+    //Use the same center as the ball sprite on both passes
+    boolean touchingBall = hazardsMoving && dist(PlayerX, PlayerY, BallX, BallY-20) < 190;
+    if (touchingBall && BallGo == true && !(keys[3] && BallJump)) {
       TrollDeath = true;
       activateDeath = true;
     }
@@ -470,7 +471,7 @@ void redrawGameField() {
       if (DropTime < 30) {
         if (PlayerX + PlayerW/2 > 1400 && PlayerX + PlayerW/2 < 1500 && PlayerY + PlayerH/2 >= 450) FlatGround = 483; //Ground For Drop Part
       }
-      if (DropTime >= 30) { //DROP IT (Literally)
+      if (hazardsMoving && DropTime >= 30) { //DROP IT (Literally)
         if (DropTime == 30) Launch.trigger();
         DropY+=50;
         if (PlayerX + PlayerW/2 > 1400 && PlayerX + PlayerW/2 < 1500 && PlayerY + PlayerH/2 > 0) FlatGround = DropY+33;
@@ -486,8 +487,9 @@ void redrawGameField() {
     imageMode(CORNER);
     //--------------------------|
     //Solving Troll Part
-    if (BallX < 450 && PlayerX - PlayerW/2 >= BallX && PlayerX - PlayerW/2 <= BallX + 360 && PlayerDir == "right" || //Making The Ball Go Back
-      BallX == 0 && PlayerX - PlayerW/2 >= BallX && PlayerX - PlayerW/2 <= BallX + 360) {
+    //Keep the early turnaround, but always come back at the left edge
+    if (hazardsMoving && BallGo && (BallX == 0 ||
+      (BallX < 450 && PlayerX - PlayerW/2 >= BallX && PlayerX - PlayerW/2 <= BallX + 360 && PlayerDir == "right"))) {
       BallGo = false;
       BallComeBack = true;
     }
@@ -495,7 +497,7 @@ void redrawGameField() {
       BallXSpeed = 10; //Get The Ball To Come Back
     }
     if (BallX + 90 > 1575 && BallComeBack == true) WHAM = true;
-    if (WHAM == true) {
+    if (hazardsMoving && WHAM == true) {
       BallGo = false;
       BallComeBack = false;
       WHAMtime++;
@@ -503,7 +505,7 @@ void redrawGameField() {
       if (WHAMtime < 20) {
         BallXSpeed = -15;
         Level3SpikeX+=10;
-        if (keys[3] == false) {
+        if (touchingBall && keys[3] == false) {
           activateDeath = true;
           TrollDeath = true;
         }
@@ -517,11 +519,13 @@ void redrawGameField() {
     //--------------------------|
     //Troll Part 2
     if (PlayerX + PlayerW/2 > 1450) Level3Spike = true;
-    if (Level3Spike == true && WHAM == false) {
+    if (hazardsMoving && Level3Spike == true && WHAM == false) {
       if (Level3SpikeX != 1525) Level3SpikeX -= 5;
       else if (Level3SpikeX == 1525) Level3SpikeX += 0;
     }
-    if (PlayerX + PlayerW/2 >= Level3SpikeX && PlayerY - PlayerH/2 > 100 && Level3Spike == true) { //Collision With Spikes Appearing
+    if (hazardsMoving && Level3Spike && Level3SpikeX < width &&
+      PlayerX + PlayerW/2 >= Level3SpikeX && PlayerX - PlayerW/2 < Level3SpikeX + SpikeTroll3.width &&
+      PlayerY + PlayerH/2 > 100 && PlayerY - PlayerH/2 < 100 + SpikeTroll3.height) {
       TrollDeath = true;
       activateDeath = true;
     }
@@ -540,12 +544,9 @@ void redrawGameField() {
     SideBarrier = 1;
     //--------------------------|
     ////Troll Part 2 Collisions
-    if (dist(PlayerX, PlayerY, BallX, BallY) < 220 && WHAM == true || dist(PlayerX, PlayerY, BallX, BallY) < 220 && BallComeBack == true ) { ///Big Ball
-      if (FlatGround == 483 && keys[3] == true && dist(PlayerX + PlayerW/2, 450, DropX, 450) <= 80) activateDeath = false;
-      else if (keys[3] == false && dist(PlayerX + PlayerW/2, 450, DropX, 450) > 80) {
-        TrollDeath = true;
-        activateDeath = true;
-      }
+    if (touchingBall && (WHAM || BallComeBack) && keys[3] == false && dist(PlayerX + PlayerW/2, 450, DropX, 450) > 80) {
+      TrollDeath = true;
+      activateDeath = true;
     }
     if (BallXSpeed != 0) {
       if (!BallMoving.isPlaying()) {
