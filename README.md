@@ -4,6 +4,10 @@ A scrappy *Trap Adventure 2* clone for my Grade 10 Introduction to Computer Scie
 
 (The code in here is so slop it's hilarious).
 
+<p align="center">
+  <img src="docs/title-screen.png" width="680" alt="Walking Adventure title screen with the player standing in a brick corridor beneath the Settings and Play Game buttons">
+</p>
+
 ## How to play
 
 Use the mouse for menus. Pick **Normal** for 20 lives or **Last Chance** for one. The timer starts when you enter the first level. You can change the music and switch to arrow keys in **Settings**.
