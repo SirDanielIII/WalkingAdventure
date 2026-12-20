@@ -1,6 +1,8 @@
 # Walking Adventure
 
-I made this scrappy *Trap Adventure 2* clone for my Grade 10 Introduction to Computer Science final project (ICS2O1-01, 2019–2020). The goal sounds easy enough. Walk to the right, jump across a few blocks, and get through three levels. Even the Play Game button is in on the joke.
+I made this scrappy *Trap Adventure 2* clone for my Grade 10 Introduction to Computer Science final project (ICS2O1-01, 2019–2020). I finished the original Processing game on **February 2, 2020**.
+
+The goal sounds easy enough. Walk to the right, jump across a few blocks, and get through three levels. Even the Play Game button is in on the joke.
 
 When I wrote the proposal, I had six days left and one big question about the traps. How do you give a moving block a hitbox you can actually land on while it swings around another block? The rotating collisions made it into the game. Level 4 didn't.
 
@@ -29,7 +31,7 @@ You're already playing. Walk all the way to the left and let the wall do the res
 
 ## Embed the game on a website
 
-The browser version on `master` runs the sketch's game logic in WebAssembly. It keeps the 1600 × 900 playfield and scales it to the iframe. Click inside the game to focus the keyboard and enable sound. The web pause menu has **Return To Game** and **Settings**. You can still return to the title after a win or loss.
+The browser version runs the sketch's game logic in WebAssembly. It keeps the 1600 × 900 playfield and scales it to the iframe. Click inside the game to focus the keyboard and enable sound. The web pause menu has **Return To Game** and **Settings**. You can still return to the title after a win or loss.
 
 Extract the web ZIP into `/games/walking-adventure/` on your site, or copy the contents of `web/dist/` there after building locally. Keep the filenames and the `data/` directory intact. Serve `.wasm` as `application/wasm` and `.mjs` and `.js` as JavaScript.
 
@@ -44,7 +46,7 @@ Extract the web ZIP into `/games/walking-adventure/` on your site, or copy the c
 
 ### Build and preview
 
-Use Python 3 and the activated Emscripten SDK. The builder uses `EMSDK` or defaults to `C:\Tools\emsdk`. From the repository root, run
+Download and extract the [source code for tag 1.01](https://github.com/SirDanielIII/WalkingAdventure/archive/refs/tags/1.01.zip) to get the web build scripts. Use Python 3 and the activated Emscripten SDK. The builder uses `EMSDK` or defaults to `C:\Tools\emsdk`. From the extracted project folder, run
 
 ```powershell
 python web/build.py
@@ -57,7 +59,7 @@ With Node.js installed, run `node web/test.mjs` after building to replay both mo
 
 ## Run the original game (v1.01)
 
-The `v1.01` branch preserves the original desktop project. The same sketch also runs directly from `master`.
+Use the Processing project ZIP above or the sketch on `master`.
 
 1. Open **Processing 3.5.4** in Java mode.
 2. Go to **Sketch → Import Library → Add Library…** and install **Minim** for audio.
